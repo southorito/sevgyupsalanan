@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevgyupsal | Premium Korean BBQ Experience</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <noscript>
+        <div class="alert alert-warning text-center" role="alert">
+            JavaScript is disabled. For full functionality please enable JavaScript in your browser.
+        </div>
+    </noscript>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="brand-text">SEVGYUPSAL</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-reserve-nav" href="#reserve">Book a Table</a>
+                    </li>
+                    <!-- Login/Signup Button -->
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-gold" id="navLoginBtn" data-bs-toggle="modal" data-bs-target="#authModal">
+                            <span class="user-icon">👤</span> Login
+                        </button>
+                    </li>
+                    <!-- User Profile Dropdown (Hidden by default) -->
+                    <li class="nav-item dropdown ms-lg-3 d-none" id="userDropdown">
+                        <a class="nav-link dropdown-toggle user-profile" href="#" role="button" data-bs-toggle="dropdown">
+                            <span class="user-avatar">👤</span>
+                            <span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html" id="myReservations">My Dashboard</a></li>
+                            <li><a class="dropdown-item" href="#" id="profileSettings">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal (Login/Signup) -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true" aria-labelledby="authModalLabel">
+        <h2 id="authModalLabel" class="visually-hidden">Authentication</h2>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <!-- Auth Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="signup">Sign Up</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="auth-form active" id="loginForm">
+                        <div class="text-center mb-4">
+                            <h3 class="auth-title">Welcome Back</h3>
+                            <p class="auth-subtitle">Login to book your table</p>
+                        </div>
+                        <form id="loginFormElement" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label" for="loginEmail">Email Address</label>
+                                <input type="email" class="form-control auth-input" id="loginEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="loginPassword">Password</label>
+                                <input type="password" class="form-control auth-input" id="loginPassword" name="password" placeholder="Enter your password" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <button type="submit" class="btn btn-auth w-100">Login</button>
+                            <div class="text-center mt-3">
+                                <a href="#" class="auth-link">Forgot password?</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div class="auth-form" id="signupForm">
+                        <div class="text-center mb-4">
+                            <h3 class="auth-title">Create Account</h3>
+                            <p class="auth-subtitle">Join us for exclusive deals</p>
+                        </div>
+                        <form id="signupFormElement" method="POST">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="signupFirstName">First Name</label>
+                                    <input type="text" class="form-control auth-input" id="signupFirstName" name="firstName" placeholder="First name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="signupLastName">Last Name</label>
+                                    <input type="text" class="form-control auth-input" id="signupLastName" name="lastName" placeholder="Last name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control auth-input" id="signupEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control auth-input" id="signupPhone" name="phone" placeholder="+63 912 345 6789" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control auth-input" id="signupPassword" name="password" placeholder="Create password" required>
+                                <small class="form-text">Min 8 characters with number & symbol</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                                <input type="password" class="form-control auth-input" id="signupConfirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="auth-link">Terms</a> & <a href="#" class="auth-link">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-auth w-100">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Auth Required Modal -->
+    <div class="modal fade" id="bookingAuthModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-body text-center p-5">
+                    <div class="auth-icon mb-4">🔒</div>
+                    <h3 class="auth-title mb-3">Login Required</h3>
+                    <p class="auth-subtitle mb-4">Please login or create an account to book a table. Members get exclusive perks and faster checkout!</p>
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-auth" data-bs-toggle="modal" data-bs-target="#authModal" data-bs-dismiss="modal">Login / Sign Up</button>
+                        <button class="btn btn-outline-gold" data-bs-dismiss="modal">Maybe Later</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section / Restaurant Introduction -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="hero-title">SEVGYUPSAL</h1>
+                    <p class="hero-subtitle">Authentic Korean BBQ Experience</p>
+                    <p class="hero-description">
+                        Indulge in the finest selection of premium marinated meats, grilled to perfection 
+                        at your table. Experience the true essence of Korean dining culture with our 
+                        signature samgyupsal and unlimited side dishes.
+                    </p>
+                    <a href="#" id="reserveHeroBtn" class="btn btn-gold btn-lg mt-4">Reserve Your Table</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h2 class="section-title">Our Story</h2>
+                        <p class="section-text">
+                            At Sevgyupsal, we bring the authentic taste of Korea to your table. Our name 
+                            combines "Sev" (seven) and "Samgyupsal" (pork belly), representing the seven 
+                            perfect cuts of meat that define our menu.
+                        </p>
+                        <p class="section-text">
+                            Every dish is crafted with passion, using traditional Korean recipes passed 
+                            down through generations. Our premium meats are marinated for 48 hours to 
+                            ensure maximum flavor and tenderness.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <span class="feature-icon">🔥</span>
+                                <span>Table-side grilling experience</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🥩</span>
+                                <span>Premium imported meats</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🍶</span>
+                                <span>Authentic Korean soju & makgeolli</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image">
+                        <div class="image-frame">
+                            <img src="images/restaurant-interior.jpg" class="img-fluid rounded" alt="Restaurant Interior">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="section-title">Featured Samgyup Menu</h2>
+                    <p class="section-subtitle">Discover our signature selections</p>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Menu Item 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="images/original samgyupsal.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Original Samgyupsal">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Original Samgyupsal</h3>
+                            <p>Classic thick-cut pork belly, unseasoned for the purest flavor experience.</p>
+                            <span class="menu-price">₱450</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Item 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card featured">
+                        <div class="featured-badge">BEST SELLER</div>
+                        <div class="menu-image">
+                            <img src="images/Spicy Samgyupsal.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Spicy Samgyupsal">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Spicy Samgyupsal</h3>
+                            <p>Marinated in our secret spicy gochujang blend for 48 hours.</p>
+                            <span class="menu-price">₱480</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Item 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="images/garlic and herb samgyupsal.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Garlic and Herb Samgyupsal">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Garlic & Herb Samgyupsal</h3>
+                            <p>Infused with fresh garlic, rosemary, and Korean herbs.</p>
+                            <span class="menu-price">₱500</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Item 4 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="images/Soy garlic samgyupsal.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Soy Garlic Samgyupsal">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Soy Garlic Samgyupsal</h3>
+                            <p>Sweet and savory soy garlic marinade with sesame oil.</p>
+                            <span class="menu-price">₱480</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Item 5 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="images/Cheese samgyup.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Cheese Samgyupsal">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Cheese Samgyupsal</h3>
+                            <p>Topped with melted mozzarella and cheddar cheese blend.</p>
+                            <span class="menu-price">₱550</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Item 6 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="images/Wagyu beef samgyupsal.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Premium Wagyu Set">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Premium Wagyu Set</h3>
+                            <p>A5 Japanese Wagyu beef slices for the ultimate luxury.</p>
+                            <span class="menu-price">₱1,200</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operating Hours Section -->
+    <section id="hours" class="hours-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="section-title">Operating Hours</h2>
+                    <div class="hours-container">
+                        <div class="hours-item">
+                            <span class="day">Monday - Thursday</span>
+                            <span class="time">11:00 AM - 10:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Friday - Saturday</span>
+                            <span class="time">11:00 AM - 12:00 AM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Sunday</span>
+                            <span class="time">10:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="hours-note">
+                            <span class="note-icon">⭐</span>
+                            <span>Last order 30 minutes before closing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reserve Section -->
+    <section id="reserve" class="reserve-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Ready to Dine?</h2>
+                    <p class="section-text">
+                        Book your table now and experience the best Korean BBQ in town. 
+                        Perfect for family gatherings, date nights, or corporate events.
+                    </p>
+                    <a href="#" id="reserveSectionBtn" class="btn btn-gold btn-xl">Reserve a Table</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="section-title">Contact Us</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h4>Location</h4>
+                        <p>123 Korean Town Street<br>Makati City, Metro Manila<br>Philippines</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h4>Phone</h4>
+                        <p>(02) 8123-4567<br>+63 912 345 6789</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h4>Email</h4>
+                        <p>reservations@sevgyupsal.com<br>info@sevgyupsal.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <p class="footer-brand">SEVGYUPSAL</p>
+                    <p class="footer-text">© 2024 Sevgyupsal. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+     <script src="api-client.js"></script>
+     <script src="script.js"></script>
+</body>
+</html>

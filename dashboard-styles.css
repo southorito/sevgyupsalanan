@@ -1,0 +1,476 @@
+/* ========================================
+   SEVGYUPSAL - USER DASHBOARD STYLES
+   ======================================== */
+
+.dashboard-page {
+    background: linear-gradient(180deg, #020213 0%, #0a0a1a 100%);
+    min-height: 100vh;
+}
+
+/* ========================================
+   DASHBOARD HERO
+   ======================================== */
+.dashboard-hero {
+    padding: 150px 0 60px;
+    background: linear-gradient(135deg, var(--barn-red) 0%, var(--engineering-orange) 50%, var(--barn-red) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23FFD500" stroke-width="0.5" opacity="0.1"/></svg>');
+    background-size: 80px 80px;
+}
+
+.dashboard-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-title span {
+    color: var(--gold);
+}
+
+.dashboard-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   DASHBOARD STATS
+   ======================================== */
+.dashboard-stats {
+    padding: 40px 0;
+    background: linear-gradient(180deg, #0d0d1f 0%, var(--rich-black) 100%);
+    margin-top: -30px;
+    position: relative;
+    z-index: 10;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #0f0f1e 0%, #1a1a2e 100%);
+    border: 1px solid rgba(255, 213, 0, 0.2);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(255, 213, 0, 0.1);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 213, 0, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* ========================================
+   RESERVATIONS SECTION
+   ======================================== */
+.reservations-section {
+    padding: 60px 0 100px;
+    background: var(--rich-black);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.section-header .section-title {
+    margin: 0;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px;
+    border-radius: 25px;
+}
+
+.filter-tab {
+    padding: 8px 20px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--goldenrod));
+    color: var(--rich-black);
+}
+
+.filter-tab:hover:not(.active) {
+    color: var(--gold);
+}
+
+/* Reservations List */
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reservation-card {
+    background: linear-gradient(145deg, #0f0f1e 0%, #1a1a2e 100%);
+    border: 1px solid rgba(255, 213, 0, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 25px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.reservation-card:hover {
+    border-color: rgba(255, 213, 0, 0.3);
+    transform: translateX(5px);
+}
+
+.reservation-card.upcoming {
+    border-left: 4px solid var(--gold);
+}
+
+.reservation-card.completed {
+    border-left: 4px solid #28a745;
+    opacity: 0.8;
+}
+
+.reservation-card.cancelled {
+    border-left: 4px solid var(--engineering-orange);
+    opacity: 0.6;
+}
+
+.reservation-date {
+    text-align: center;
+    min-width: 80px;
+}
+
+.date-day {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.date-month {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.date-year {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.reservation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reservation-code {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.reservation-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-icon {
+    font-size: 1rem;
+}
+
+.reservation-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-upcoming {
+    background: rgba(255, 213, 0, 0.2);
+    color: var(--gold);
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.25);
+    color: #ffc107;
+}
+
+.status-confirmed {
+    background: rgba(40, 167, 69, 0.25);
+    color: #28a745;
+}
+
+.status-completed {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+}
+
+.status-cancelled {
+    background: rgba(201, 6, 6, 0.2);
+    color: var(--engineering-orange);
+}
+
+.reservation-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action {
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-view {
+    background: rgba(255, 213, 0, 0.1);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn-view:hover {
+    background: var(--gold);
+    color: var(--rich-black);
+}
+
+.btn-cancel {
+    background: rgba(201, 6, 6, 0.1);
+    color: var(--engineering-orange);
+    border: 1px solid var(--engineering-orange);
+}
+
+.btn-cancel:hover {
+    background: var(--engineering-orange);
+    color: var(--white);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(145deg, #0f0f1e 0%, #1a1a2e 100%);
+    border: 2px dashed rgba(255, 213, 0, 0.2);
+    border-radius: 15px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   PROFILE MODAL
+   ======================================== */
+.profile-modal-content {
+    background: linear-gradient(145deg, #0f0f1e 0%, #1a1a2e 100%);
+    border: 1px solid rgba(255, 213, 0, 0.3);
+    border-radius: 20px;
+}
+
+.profile-modal-content .modal-title {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+}
+
+.dashboard-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 213, 0, 0.2);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.dashboard-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 213, 0, 0.1);
+    color: var(--white);
+    outline: none;
+}
+
+/* ========================================
+   CANCEL MODAL
+   ======================================== */
+.cancel-modal-content {
+    background: linear-gradient(145deg, #0f0f1e 0%, #1a1a2e 100%);
+    border: 1px solid var(--engineering-orange);
+    border-radius: 20px;
+}
+
+.cancel-icon {
+    font-size: 4rem;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.cancel-title {
+    color: var(--engineering-orange);
+    font-family: 'Playfair Display', serif;
+}
+
+.cancel-message {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 991px) {
+    .dashboard-title {
+        font-size: 2rem;
+    }
+
+    .reservation-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .reservation-date {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        justify-content: center;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-hero {
+        padding: 120px 0 40px;
+    }
+
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .reservation-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-action {
+        width: 100%;
+    }
+}
